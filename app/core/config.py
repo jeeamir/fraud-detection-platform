@@ -4,7 +4,6 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 from sqlalchemy import URL
 
 
-
 class Settings(BaseSettings):
     postgres_user: str
     postgres_db: str
