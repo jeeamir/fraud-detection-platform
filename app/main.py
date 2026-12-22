@@ -2,6 +2,7 @@ from fastapi import FastAPI, Depends, HTTPException
 from sqlalchemy import text
 from app.db.session import get_db
 from sqlalchemy.orm import Session
+from app.auth.router import router as auth_router
 
 app = FastAPI()
 
@@ -20,3 +21,6 @@ def health_db(db: Session = Depends(get_db)):
         return {"db_status": "ok"}
     except:
         raise HTTPException(status_code= 503, detail="Service unavailable")
+
+
+app.include_router(auth_router)
